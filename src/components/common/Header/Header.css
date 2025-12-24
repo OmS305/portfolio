@@ -1,0 +1,291 @@
+/* F1-Inspired Header Component */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, var(--carbon-black) 0%, var(--dark-charcoal) 100%);
+  border-bottom: 2px solid var(--racing-red);
+  z-index: 1000;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--racing-red) 50%, transparent 100%);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.header__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Brand/Logo */
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.header__brand:hover {
+  transform: translateY(-2px);
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--racing-red) 0%, #c50500 100%);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(225, 6, 0, 0.3);
+}
+
+.header__driver-number {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--white);
+  background: var(--carbon-black);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header__driver-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--white);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.header__team-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--metallic-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Desktop Navigation */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.header__nav-item {
+  background: none;
+  border: none;
+  color: var(--light-grey);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.header__nav-item::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--racing-red);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.header__nav-item:hover {
+  color: var(--white);
+  background: rgba(225, 6, 0, 0.1);
+}
+
+.header__nav-item:hover::before {
+  width: 100%;
+}
+
+.header__nav-item--active {
+  color: var(--racing-red);
+  background: rgba(225, 6, 0, 0.1);
+}
+
+.header__nav-item--active::before {
+  width: 100%;
+}
+
+/* Mobile Menu Toggle */
+.header__mobile-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 30px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.header__mobile-toggle span {
+  width: 100%;
+  height: 3px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.header__mobile-toggle--active span:nth-child(1) {
+  transform: rotate(45deg) translate(7px, 7px);
+}
+
+.header__mobile-toggle--active span:nth-child(2) {
+  opacity: 0;
+}
+
+.header__mobile-toggle--active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Mobile Navigation */
+.header__mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, var(--carbon-black) 0%, var(--dark-charcoal) 100%);
+  border-bottom: 2px solid var(--racing-red);
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) 0;
+}
+
+.header__mobile-nav--open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.header__mobile-nav-item {
+  background: none;
+  border: none;
+  color: var(--light-grey);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  padding: var(--space-4);
+  text-align: left;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.header__mobile-nav-item:hover {
+  color: var(--white);
+  background: rgba(225, 6, 0, 0.1);
+  border-left-color: var(--racing-red);
+}
+
+.header__mobile-nav-item--active {
+  color: var(--racing-red);
+  background: rgba(225, 6, 0, 0.1);
+  border-left-color: var(--racing-red);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header__nav {
+    display: none;
+  }
+  
+  .header__mobile-toggle {
+    display: flex;
+  }
+  
+  .header__content {
+    padding: var(--space-2) 0;
+  }
+  
+  .header__logo {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .header__driver-name {
+    font-size: var(--text-base);
+  }
+}
+
+/* Scroll Effects */
+.header--scrolled {
+  background: rgba(26, 26, 26, 0.95);
+  backdrop-filter: blur(20px);
+}
+
+.header--scrolled .header__logo {
+  box-shadow: 0 2px 10px rgba(225, 6, 0, 0.2);
+}
+
+/* Racing Animation Effects */
+@keyframes racing-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(225, 6, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 25px rgba(225, 6, 0, 0.5);
+  }
+}
+
+.header__logo:hover {
+  animation: racing-pulse 1s ease-in-out;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header__nav-item,
+  .header__mobile-toggle span,
+  .header__mobile-nav {
+    transition: none;
+  }
+  
+  .header__logo:hover {
+    animation: none;
+  }
+}

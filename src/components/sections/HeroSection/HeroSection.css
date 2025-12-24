@@ -1,0 +1,524 @@
+/* F1-Inspired Hero Section */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--carbon-black) 0%, var(--dark-charcoal) 100%);
+  padding-top: 80px;
+  overflow: hidden;
+}
+
+/* Racing Background Elements */
+.hero-section__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-section__racing-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(var(--metallic-grey) 1px, transparent 1px),
+    linear-gradient(90deg, var(--metallic-grey) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.03;
+  animation: grid-pulse 4s ease-in-out infinite;
+}
+
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.06; }
+}
+
+.hero-section__speed-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-section__speed-line {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--racing-red) 50%, transparent 100%);
+  transform: skewX(-15deg);
+  opacity: 0.3;
+}
+
+.hero-section__speed-line--1 {
+  top: 20%;
+  width: 300px;
+  animation: speed-line-1 3s ease-in-out infinite;
+}
+
+.hero-section__speed-line--2 {
+  top: 60%;
+  width: 200px;
+  animation: speed-line-2 4s ease-in-out infinite 1s;
+}
+
+.hero-section__speed-line--3 {
+  top: 80%;
+  width: 400px;
+  animation: speed-line-3 5s ease-in-out infinite 2s;
+}
+
+@keyframes speed-line-1 {
+  0%, 100% { left: -300px; opacity: 0; }
+  50% { left: 100%; opacity: 0.3; }
+}
+
+@keyframes speed-line-2 {
+  0%, 100% { right: -200px; opacity: 0; }
+  50% { right: 100%; opacity: 0.3; }
+}
+
+@keyframes speed-line-3 {
+  0%, 100% { left: -400px; opacity: 0; }
+  50% { left: 100%; opacity: 0.3; }
+}
+
+.hero-section__particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-section__particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--racing-red);
+  border-radius: 50%;
+  animation: particle-float linear infinite;
+}
+
+@keyframes particle-float {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Main Content */
+.hero-section__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.hero-section__main {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.hero-section__main--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Driver Badge */
+.hero-section__driver-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: linear-gradient(135deg, var(--racing-red) 0%, #c50500 100%);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 25px;
+  margin-bottom: var(--space-4);
+  box-shadow: 0 4px 15px rgba(225, 6, 0, 0.3);
+}
+
+.hero-section__driver-number {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--white);
+  background: var(--carbon-black);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-section__team-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Headlines */
+.hero-section__headline {
+  margin-bottom: var(--space-6);
+}
+
+.hero-section__name {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: var(--space-2);
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero-section__title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--racing-red);
+  line-height: 1.3;
+  min-height: 2.5rem;
+}
+
+.hero-section__cursor {
+  color: var(--accent-gold);
+  animation: cursor-blink 1s infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.hero-section__subtitle {
+  font-size: var(--text-lg);
+  color: var(--light-grey);
+  margin-bottom: var(--space-4);
+  font-weight: 500;
+}
+
+.hero-section__summary {
+  font-size: var(--text-base);
+  color: var(--metallic-grey);
+  margin-bottom: var(--space-8);
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+/* CTAs */
+.hero-section__ctas {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+/* Contact Information */
+.hero-section__contact {
+  margin-bottom: var(--space-6);
+}
+
+.hero-section__email {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--dark-charcoal);
+  border: 1px solid var(--metallic-grey);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.hero-section__email:hover {
+  border-color: var(--racing-red);
+  background: rgba(225, 6, 0, 0.1);
+}
+
+.hero-section__email-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--metallic-grey);
+  font-weight: 600;
+}
+
+.hero-section__email-address {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--racing-red);
+  font-weight: 600;
+}
+
+.hero-section__copy-hint {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--metallic-grey);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--carbon-black);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.hero-section__email:hover .hero-section__copy-hint {
+  opacity: 1;
+}
+
+/* Social Links */
+.hero-section__social {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Visual Elements */
+.hero-section__visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.8s ease 0.3s;
+}
+
+.hero-section__visual--visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.hero-section__racing-helmet {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, var(--racing-red) 0%, #c50500 100%);
+  border-radius: 50% 50% 45% 45%;
+  margin-bottom: var(--space-8);
+  box-shadow: 0 8px 32px rgba(225, 6, 0, 0.3);
+  animation: helmet-glow 3s ease-in-out infinite;
+}
+
+@keyframes helmet-glow {
+  0%, 100% {
+    box-shadow: 0 8px 32px rgba(225, 6, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 12px 40px rgba(225, 6, 0, 0.5);
+  }
+}
+
+.hero-section__helmet-visor {
+  position: absolute;
+  top: 30%;
+  left: 15%;
+  width: 70%;
+  height: 40%;
+  background: linear-gradient(135deg, var(--carbon-black) 0%, var(--dark-charcoal) 100%);
+  border-radius: 50%;
+  border: 2px solid var(--metallic-grey);
+}
+
+.hero-section__helmet-stripe {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 8px;
+  background: var(--accent-gold);
+  border-radius: 4px;
+  transform: translateY(-50%);
+}
+
+.hero-section__stats {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.hero-section__stat {
+  text-align: center;
+  padding: var(--space-4);
+  background: var(--dark-charcoal);
+  border: 1px solid var(--metallic-grey);
+  border-radius: 8px;
+  min-width: 80px;
+}
+
+.hero-section__stat-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--racing-red);
+  margin-bottom: var(--space-1);
+}
+
+.hero-section__stat-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--metallic-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Scroll Indicator */
+.hero-section__scroll-indicator {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.hero-section__scroll-indicator:hover {
+  transform: translateX(-50%) translateY(-5px);
+}
+
+.hero-section__scroll-wheel {
+  width: 24px;
+  height: 40px;
+  border: 2px solid var(--metallic-grey);
+  border-radius: 12px;
+  position: relative;
+}
+
+.hero-section__scroll-wheel::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  background: var(--racing-red);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: scroll-wheel 2s ease-in-out infinite;
+}
+
+@keyframes scroll-wheel {
+  0%, 100% {
+    top: 8px;
+    opacity: 1;
+  }
+  50% {
+    top: 20px;
+    opacity: 0.3;
+  }
+}
+
+.hero-section__scroll-text {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--metallic-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .hero-section__content {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    text-align: center;
+  }
+  
+  .hero-section__visual {
+    order: -1;
+  }
+  
+  .hero-section__racing-helmet {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 60px;
+  }
+  
+  .hero-section__name {
+    font-size: var(--text-3xl);
+  }
+  
+  .hero-section__title {
+    font-size: var(--text-xl);
+  }
+  
+  .hero-section__ctas {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .hero-section__social {
+    justify-content: center;
+  }
+  
+  .hero-section__racing-helmet {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .hero-section__stats {
+    gap: var(--space-4);
+  }
+  
+  .hero-section__stat {
+    padding: var(--space-2);
+    min-width: 60px;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .hero-section__main,
+  .hero-section__visual {
+    transition: none;
+  }
+  
+  .hero-section__cursor {
+    animation: none;
+  }
+  
+  .hero-section__racing-grid,
+  .hero-section__speed-line,
+  .hero-section__particle,
+  .hero-section__racing-helmet,
+  .hero-section__scroll-wheel::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,416 @@
+/* F1 Project Card - Garage Bay Style */
+.project-card {
+  position: relative;
+  background: linear-gradient(135deg, var(--dark-charcoal) 0%, var(--carbon-black) 100%);
+  border: 2px solid var(--metallic-grey);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  border-color: var(--racing-red);
+  box-shadow: 0 8px 32px rgba(225, 6, 0, 0.3);
+  transform: translateY(-8px);
+}
+
+.project-card:hover .project-card__garage-door {
+  transform: translateY(-100%);
+}
+
+.project-card:hover .project-card__overlay {
+  opacity: 1;
+}
+
+.project-card:hover .project-card__speed-line {
+  animation: speed-line-sweep 0.6s ease-out;
+}
+
+/* Featured Project Styling */
+.project-card--featured {
+  border-color: var(--accent-gold);
+  background: linear-gradient(135deg, var(--dark-charcoal) 0%, #2a2a2a 100%);
+}
+
+.project-card--featured:hover {
+  border-color: var(--racing-red);
+  box-shadow: 0 12px 40px rgba(225, 6, 0, 0.4);
+}
+
+/* Garage Door Effect */
+.project-card__garage-door {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(180deg, var(--metallic-grey) 0%, var(--dark-charcoal) 100%);
+  z-index: 3;
+  transition: transform 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: var(--space-2);
+}
+
+.project-card__door-line {
+  height: 2px;
+  background: var(--carbon-black);
+  border-radius: 1px;
+  opacity: 0.7;
+}
+
+/* Image Container */
+.project-card__image-container {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background: var(--carbon-black);
+}
+
+.project-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.4s ease;
+  opacity: 0;
+}
+
+.project-card__image--loaded {
+  opacity: 1;
+}
+
+.project-card:hover .project-card__image {
+  transform: scale(1.05);
+}
+
+/* Image Placeholder */
+.project-card__image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: linear-gradient(45deg, var(--carbon-black) 0%, var(--dark-charcoal) 100%);
+  color: var(--metallic-grey);
+}
+
+.project-card__placeholder-icon {
+  margin-bottom: var(--space-2);
+  color: var(--racing-red);
+}
+
+.project-card__placeholder-text {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Featured Badge */
+.project-card__featured-badge {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  background: var(--accent-gold);
+  color: var(--carbon-black);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  z-index: 4;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+/* Overlay */
+.project-card__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(225, 6, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+.project-card__overlay-content {
+  text-align: center;
+  padding: var(--space-4);
+}
+
+.project-card__overlay-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--white);
+  margin-bottom: var(--space-2);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.project-card__overlay-description {
+  font-size: var(--text-sm);
+  color: var(--light-grey);
+  line-height: 1.4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Content */
+.project-card__content {
+  padding: var(--space-4);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-2);
+}
+
+.project-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  color: var(--white);
+  margin: 0;
+  flex: 1;
+}
+
+.project-card__category {
+  background: var(--racing-red);
+  color: var(--white);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-left: var(--space-2);
+}
+
+.project-card__description {
+  color: var(--light-grey);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  margin-bottom: var(--space-4);
+  flex: 1;
+}
+
+/* Tech Stack */
+.project-card__tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.project-card__tech-tag {
+  background: var(--dark-charcoal);
+  color: var(--accent-gold);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  border: 1px solid var(--metallic-grey);
+  transition: all 0.3s ease;
+}
+
+.project-card__tech-tag:hover {
+  background: var(--racing-red);
+  color: var(--white);
+  border-color: var(--racing-red);
+}
+
+/* Expanded Details */
+.project-card__details {
+  background: var(--carbon-black);
+  border: 1px solid var(--metallic-grey);
+  border-radius: 6px;
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  animation: fadeInUp 0.3s ease;
+}
+
+.project-card__domain {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--light-grey);
+}
+
+.project-card__domain strong {
+  color: var(--racing-red);
+}
+
+.project-card__pipeline strong {
+  color: var(--racing-red);
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.project-card__pipeline ul {
+  margin: 0;
+  padding-left: var(--space-4);
+  color: var(--light-grey);
+  font-size: var(--text-sm);
+}
+
+.project-card__pipeline li {
+  margin-bottom: var(--space-1);
+}
+
+/* Action Buttons */
+.project-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+/* Racing Elements */
+.project-card__racing-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.project-card__speed-line {
+  position: absolute;
+  top: 50%;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--racing-red) 50%,
+    transparent 100%
+  );
+  transform: translateY(-50%) skewX(-15deg);
+}
+
+@keyframes speed-line-sweep {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.project-card__checkered-flag {
+  position: absolute;
+  bottom: var(--space-2);
+  right: var(--space-2);
+  width: 20px;
+  height: 12px;
+  background: 
+    linear-gradient(45deg, var(--white) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--white) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--white) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--white) 75%);
+  background-size: 4px 4px;
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0px;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-card__checkered-flag {
+  opacity: 0.7;
+}
+
+/* Category-specific styling */
+.project-card--machine-learning .project-card__category {
+  background: #9f7aea;
+}
+
+.project-card--web-development .project-card__category {
+  background: #4299e1;
+}
+
+.project-card--mobile-app .project-card__category {
+  background: #48bb78;
+}
+
+.project-card--data-science .project-card__category {
+  background: #ed8936;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .project-card__content {
+    padding: var(--space-2);
+  }
+  
+  .project-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+  
+  .project-card__category {
+    margin-left: 0;
+  }
+  
+  .project-card__actions {
+    flex-direction: column;
+  }
+  
+  .project-card__actions button {
+    width: 100%;
+  }
+  
+  .project-card__garage-door {
+    height: 150px;
+  }
+  
+  .project-card__image-container {
+    height: 150px;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
+  }
+  
+  .project-card:hover {
+    transform: none;
+  }
+  
+  .project-card__garage-door {
+    transition: none;
+  }
+  
+  .project-card__speed-line {
+    animation: none;
+  }
+  
+  .project-card__image {
+    transition: none;
+  }
+  
+  .project-card:hover .project-card__image {
+    transform: none;
+  }
+}

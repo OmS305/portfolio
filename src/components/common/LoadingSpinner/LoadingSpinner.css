@@ -1,0 +1,93 @@
+/* F1 Racing Loading Spinner */
+.loading-spinner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+}
+
+.loading-spinner__overlay {
+  width: 100%;
+  height: 100%;
+  background: var(--carbon-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner__content {
+  text-align: center;
+}
+
+.loading-spinner__wheel {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--space-4);
+}
+
+.loading-spinner__tire {
+  width: 100%;
+  height: 100%;
+  border: 8px solid var(--dark-charcoal);
+  border-top: 8px solid var(--racing-red);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-spinner__rim {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  background: var(--metallic-grey);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.loading-spinner__text {
+  font-family: var(--font-heading);
+  color: var(--racing-red);
+  margin-bottom: var(--space-4);
+}
+
+.loading-spinner__progress {
+  width: 200px;
+  height: 4px;
+  background: var(--dark-charcoal);
+  border-radius: 2px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.loading-spinner__progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--racing-red) 0%, var(--accent-gold) 100%);
+  border-radius: 2px;
+  animation: progress 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

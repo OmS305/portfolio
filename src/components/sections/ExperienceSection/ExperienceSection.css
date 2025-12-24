@@ -1,0 +1,683 @@
+/* F1 Racing Timeline Experience Section */
+.experience-section {
+  position: relative;
+  background: linear-gradient(135deg, var(--carbon-black) 0%, var(--dark-charcoal) 100%);
+  overflow: hidden;
+}
+
+/* Background Racing Elements */
+.experience-section__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.experience-section__track-curves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.experience-section__curve {
+  position: absolute;
+  border: 1px solid var(--metallic-grey);
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
+.experience-section__curve--1 {
+  top: 10%;
+  left: 10%;
+  width: 200px;
+  height: 200px;
+  animation: curve-rotate-1 20s linear infinite;
+}
+
+.experience-section__curve--2 {
+  top: 40%;
+  right: 15%;
+  width: 150px;
+  height: 150px;
+  animation: curve-rotate-2 25s linear infinite reverse;
+}
+
+.experience-section__curve--3 {
+  bottom: 20%;
+  left: 20%;
+  width: 100px;
+  height: 100px;
+  animation: curve-rotate-3 15s linear infinite;
+}
+
+@keyframes curve-rotate-1 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes curve-rotate-2 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes curve-rotate-3 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.experience-section__racing-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.experience-section__racing-line {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 0%, var(--racing-red) 50%, transparent 100%);
+  opacity: 0.1;
+  animation: racing-line-pulse 4s ease-in-out infinite;
+}
+
+@keyframes racing-line-pulse {
+  0%, 100% { opacity: 0.05; transform: scaleY(0.8); }
+  50% { opacity: 0.15; transform: scaleY(1.2); }
+}
+
+/* Section Content */
+.experience-section__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Section Header */
+.experience-section__header {
+  text-align: center;
+  margin-bottom: var(--space-12);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.experience-section__header--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.experience-section__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  color: var(--white);
+  margin-bottom: var(--space-2);
+}
+
+.experience-section__title-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  color: var(--racing-red);
+  background: var(--dark-charcoal);
+  border: 2px solid var(--racing-red);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.experience-section__subtitle {
+  font-size: var(--text-lg);
+  color: var(--metallic-grey);
+  font-style: italic;
+}
+
+/* Championship Stats */
+.experience-section__stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.2s;
+}
+
+.experience-section__stats--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.experience-section__stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  background: linear-gradient(135deg, var(--dark-charcoal) 0%, var(--carbon-black) 100%);
+  border: 1px solid var(--metallic-grey);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.experience-section__stat-card:hover {
+  border-color: var(--racing-red);
+  background: rgba(225, 6, 0, 0.05);
+  transform: translateY(-3px);
+}
+
+.experience-section__stat-icon {
+  font-size: var(--text-2xl);
+  color: var(--racing-red);
+}
+
+.experience-section__stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.experience-section__stat-value {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+
+.experience-section__stat-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--metallic-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Racing Timeline */
+.experience-section__timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.experience-section__timeline-track {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--racing-red) 0%, var(--accent-gold) 50%, var(--racing-red) 100%);
+  transform: translateX(-50%);
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(225, 6, 0, 0.3);
+}
+
+.experience-section__timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: var(--white);
+  transform: translateX(-50%);
+  animation: track-pulse 3s ease-in-out infinite;
+}
+
+@keyframes track-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* Timeline Items */
+.experience-section__timeline-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-16);
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+
+.experience-section__timeline-item--visible {
+  opacity: 1;
+}
+
+.experience-section__timeline-item--left {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.experience-section__timeline-item--left .experience-section__card {
+  transform: translateX(-50px);
+}
+
+.experience-section__timeline-item--left.experience-section__timeline-item--visible .experience-section__card {
+  transform: translateX(0);
+}
+
+.experience-section__timeline-item--right {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.experience-section__timeline-item--right .experience-section__card {
+  transform: translateX(50px);
+}
+
+.experience-section__timeline-item--right.experience-section__timeline-item--visible .experience-section__card {
+  transform: translateX(0);
+}
+
+/* Racing Flag Checkpoint */
+.experience-section__checkpoint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.experience-section__checkpoint-flag {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--white);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 2;
+}
+
+.experience-section__checkpoint-icon {
+  font-size: var(--text-lg);
+  color: var(--white);
+}
+
+.experience-section__checkpoint-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--racing-red);
+  transform: translate(-50%, -50%);
+  animation: checkpoint-pulse 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes checkpoint-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Experience Card */
+.experience-section__card {
+  width: 45%;
+  background: linear-gradient(135deg, var(--dark-charcoal) 0%, var(--carbon-black) 100%);
+  border: 1px solid var(--metallic-grey);
+  border-radius: 16px;
+  padding: var(--space-6);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.experience-section__card:hover {
+  border-color: var(--racing-red);
+  box-shadow: 0 12px 40px rgba(225, 6, 0, 0.2);
+  transform: translateY(-5px) !important;
+}
+
+/* Card Header */
+.experience-section__card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.experience-section__season-badge {
+  background: var(--racing-red);
+  color: var(--white);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.experience-section__type-badge {
+  color: var(--white);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Position and Team */
+.experience-section__position {
+  margin-bottom: var(--space-4);
+}
+
+.experience-section__position-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--white);
+  margin-bottom: var(--space-1);
+  line-height: 1.3;
+}
+
+.experience-section__team-name {
+  font-size: var(--text-base);
+  color: var(--racing-red);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Race Info */
+.experience-section__race-info {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2);
+  background: var(--carbon-black);
+  border-radius: 6px;
+}
+
+.experience-section__race-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.experience-section__race-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--metallic-grey);
+  text-transform: uppercase;
+}
+
+.experience-section__race-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+/* Contributions */
+.experience-section__contributions {
+  margin-bottom: var(--space-4);
+}
+
+.experience-section__contributions-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  color: var(--white);
+  margin-bottom: var(--space-2);
+}
+
+.experience-section__contributions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.experience-section__contribution-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--light-grey);
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: contribution-reveal 0.6s ease forwards;
+}
+
+@keyframes contribution-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.experience-section__contribution-bullet {
+  color: var(--racing-red);
+  font-size: var(--text-xs);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Technologies */
+.experience-section__technologies {
+  margin-bottom: var(--space-4);
+}
+
+.experience-section__tech-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  color: var(--white);
+  margin-bottom: var(--space-2);
+}
+
+.experience-section__tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.experience-section__tech-tag {
+  background: var(--carbon-black);
+  color: var(--accent-gold);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  border: 1px solid var(--metallic-grey);
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: tech-tag-reveal 0.4s ease forwards;
+}
+
+@keyframes tech-tag-reveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.experience-section__tech-tag:hover {
+  background: var(--racing-red);
+  color: var(--white);
+  border-color: var(--racing-red);
+}
+
+/* Card Stripes */
+.experience-section__card-stripes {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  border-radius: 0 0 14px 14px;
+}
+
+.experience-section__card-stripe {
+  width: 100%;
+  height: 100%;
+}
+
+/* Championship Summary */
+.experience-section__summary {
+  margin-top: var(--space-16);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.6s;
+}
+
+.experience-section__summary--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.experience-section__summary-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  background: linear-gradient(135deg, var(--racing-red) 0%, #c50500 100%);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(225, 6, 0, 0.3);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.experience-section__summary-icon {
+  font-size: var(--text-4xl);
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.experience-section__summary-content {
+  flex: 1;
+}
+
+.experience-section__summary-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: var(--white);
+  margin-bottom: var(--space-2);
+}
+
+.experience-section__summary-text {
+  font-size: var(--text-base);
+  color: var(--white);
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .experience-section__timeline-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .experience-section__timeline-item--left,
+  .experience-section__timeline-item--right {
+    justify-content: center;
+  }
+  
+  .experience-section__card {
+    width: 80%;
+    max-width: 500px;
+  }
+  
+  .experience-section__timeline-track {
+    display: none;
+  }
+  
+  .experience-section__checkpoint {
+    position: relative;
+    left: auto;
+    transform: none;
+    margin-bottom: var(--space-4);
+  }
+}
+
+@media (max-width: 768px) {
+  .experience-section__title {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .experience-section__title-number {
+    width: 35px;
+    height: 35px;
+    font-size: var(--text-base);
+  }
+  
+  .experience-section__stats {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  
+  .experience-section__stat-card {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+  
+  .experience-section__card {
+    width: 100%;
+    padding: var(--space-4);
+  }
+  
+  .experience-section__card-header {
+    flex-direction: column;
+    gap: var(--space-2);
+    text-align: center;
+  }
+  
+  .experience-section__race-info {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .experience-section__summary-card {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-6);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .experience-section__header,
+  .experience-section__stats,
+  .experience-section__timeline-item,
+  .experience-section__summary {
+    transition: none;
+  }
+  
+  .experience-section__curve,
+  .experience-section__racing-line,
+  .experience-section__track-pulse,
+  .experience-section__checkpoint-pulse {
+    animation: none;
+  }
+  
+  .experience-section__contribution-item,
+  .experience-section__tech-tag {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

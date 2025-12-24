@@ -1,0 +1,668 @@
+/* F1 Garage-Inspired Projects Section */
+.projects-section {
+  position: relative;
+  background: linear-gradient(135deg, var(--carbon-black) 0%, var(--dark-charcoal) 100%);
+  overflow: hidden;
+}
+
+/* Background Garage Elements */
+.projects-section__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.projects-section__garage-doors {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.projects-section__garage-door {
+  position: absolute;
+  top: 20%;
+  width: 80px;
+  height: 120px;
+  background: linear-gradient(180deg, var(--metallic-grey) 0%, var(--dark-charcoal) 100%);
+  border: 1px solid var(--metallic-grey);
+  border-radius: 4px 4px 0 0;
+  opacity: 0.1;
+  animation: garage-door-pulse 6s ease-in-out infinite;
+}
+
+@keyframes garage-door-pulse {
+  0%, 100% { opacity: 0.05; transform: translateY(0); }
+  50% { opacity: 0.15; transform: translateY(-5px); }
+}
+
+.projects-section__pit-lane {
+  position: absolute;
+  bottom: 10%;
+  left: 0;
+  width: 100%;
+  height: 40px;
+}
+
+.projects-section__lane-line {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--racing-red) 50%, transparent 100%);
+  opacity: 0.2;
+}
+
+.projects-section__lane-line--1 {
+  top: 0;
+  animation: lane-line-1 8s ease-in-out infinite;
+}
+
+.projects-section__lane-line--2 {
+  bottom: 0;
+  animation: lane-line-2 10s ease-in-out infinite 2s;
+}
+
+@keyframes lane-line-1 {
+  0%, 100% { transform: translateX(-20px); opacity: 0.1; }
+  50% { transform: translateX(20px); opacity: 0.3; }
+}
+
+@keyframes lane-line-2 {
+  0%, 100% { transform: translateX(20px); opacity: 0.1; }
+  50% { transform: translateX(-20px); opacity: 0.3; }
+}
+
+.projects-section__garage-lights {
+  position: absolute;
+  top: 5%;
+  left: 0;
+  width: 100%;
+  height: 20px;
+}
+
+.projects-section__garage-light {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: garage-light-blink 3s ease-in-out infinite;
+}
+
+@keyframes garage-light-blink {
+  0%, 90%, 100% { opacity: 0.2; }
+  5%, 85% { opacity: 0.8; }
+}
+
+/* Section Content */
+.projects-section__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Section Header */
+.projects-section__header {
+  text-align: center;
+  margin-bottom: var(--space-12);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.projects-section__header--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.projects-section__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  color: var(--white);
+  margin-bottom: var(--space-2);
+}
+
+.projects-section__title-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  color: var(--racing-red);
+  background: var(--dark-charcoal);
+  border: 2px solid var(--racing-red);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.projects-section__subtitle {
+  font-size: var(--text-lg);
+  color: var(--metallic-grey);
+  font-style: italic;
+}
+
+/* Garage Control Panel */
+.projects-section__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-12);
+  padding: var(--space-6);
+  background: linear-gradient(135deg, var(--dark-charcoal) 0%, var(--carbon-black) 100%);
+  border: 2px solid var(--metallic-grey);
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.2s;
+}
+
+.projects-section__controls--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.projects-section__garage-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.projects-section__status-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.projects-section__status-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.projects-section__status-light--active {
+  background: var(--success-green);
+  box-shadow: 0 0 10px var(--success-green);
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.projects-section__status-text {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--success-green);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.projects-section__project-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.projects-section__count-value {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--racing-red);
+  line-height: 1;
+}
+
+.projects-section__count-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--metallic-grey);
+  text-transform: uppercase;
+}
+
+/* Filter Controls */
+.projects-section__filters {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.projects-section__filter-btn {
+  background: var(--carbon-black);
+  border: 1px solid var(--metallic-grey);
+  color: var(--light-grey);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.projects-section__filter-btn:hover {
+  border-color: var(--racing-red);
+  background: rgba(225, 6, 0, 0.1);
+  color: var(--white);
+}
+
+.projects-section__filter-btn--active {
+  background: var(--racing-red);
+  border-color: var(--racing-red);
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(225, 6, 0, 0.3);
+}
+
+/* Featured Project Spotlight */
+.projects-section__featured {
+  margin-bottom: var(--space-16);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.4s;
+}
+
+.projects-section__featured--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.projects-section__featured-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--racing-red);
+}
+
+.projects-section__featured-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: var(--white);
+  margin: 0;
+}
+
+.projects-section__featured-icon {
+  font-size: var(--text-xl);
+  color: var(--accent-gold);
+}
+
+.projects-section__featured-badge {
+  background: var(--accent-gold);
+  color: var(--carbon-black);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.projects-section__featured-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.projects-section__featured-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.projects-section__featured-specs,
+.projects-section__featured-performance {
+  background: var(--dark-charcoal);
+  border: 1px solid var(--metallic-grey);
+  border-radius: 8px;
+  padding: var(--space-4);
+}
+
+.projects-section__specs-title,
+.projects-section__performance-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  color: var(--racing-red);
+  margin-bottom: var(--space-4);
+}
+
+.projects-section__specs-grid,
+.projects-section__metrics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.projects-section__spec-item,
+.projects-section__metric-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2);
+  background: var(--carbon-black);
+  border-radius: 4px;
+}
+
+.projects-section__spec-label,
+.projects-section__metric-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--metallic-grey);
+  font-weight: 600;
+}
+
+.projects-section__spec-value,
+.projects-section__metric-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+/* Project Garage Grid */
+.projects-section__garage {
+  margin-bottom: var(--space-16);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.6s;
+}
+
+.projects-section__garage--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.projects-section__garage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--metallic-grey);
+}
+
+.projects-section__garage-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: var(--white);
+  margin: 0;
+}
+
+.projects-section__garage-icon {
+  font-size: var(--text-xl);
+  color: var(--racing-red);
+}
+
+.projects-section__garage-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.projects-section__garage-bay-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--metallic-grey);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.projects-section__projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--space-8);
+}
+
+/* Project Bay */
+.projects-section__project-bay {
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: bay-reveal 0.8s ease forwards;
+}
+
+@keyframes bay-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.projects-section__bay-number {
+  position: absolute;
+  top: -15px;
+  left: var(--space-4);
+  background: var(--racing-red);
+  color: var(--white);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  z-index: 10;
+}
+
+.projects-section__bay-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-2);
+  background: var(--dark-charcoal);
+  border-radius: 6px;
+}
+
+.projects-section__bay-light {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.projects-section__bay-light--ready {
+  background: var(--success-green);
+  box-shadow: 0 0 8px var(--success-green);
+  animation: bay-light-pulse 2s ease-in-out infinite;
+}
+
+@keyframes bay-light-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.projects-section__bay-status-text {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--success-green);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Garage Statistics */
+.projects-section__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-6);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease 0.8s;
+}
+
+.projects-section__stats--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.projects-section__stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: linear-gradient(135deg, var(--dark-charcoal) 0%, var(--carbon-black) 100%);
+  border: 1px solid var(--metallic-grey);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.projects-section__stat-card:hover {
+  border-color: var(--racing-red);
+  background: rgba(225, 6, 0, 0.05);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.projects-section__stat-icon {
+  font-size: var(--text-2xl);
+  color: var(--racing-red);
+  flex-shrink: 0;
+}
+
+.projects-section__stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.projects-section__stat-value {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+
+.projects-section__stat-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--metallic-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .projects-section__controls {
+    flex-direction: column;
+    gap: var(--space-4);
+    text-align: center;
+  }
+  
+  .projects-section__garage-status {
+    justify-content: center;
+  }
+  
+  .projects-section__filters {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .projects-section__featured-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  
+  .projects-section__projects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-section__title {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .projects-section__title-number {
+    width: 35px;
+    height: 35px;
+    font-size: var(--text-base);
+  }
+  
+  .projects-section__controls {
+    padding: var(--space-4);
+  }
+  
+  .projects-section__garage-status {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  .projects-section__filters {
+    gap: var(--space-1);
+  }
+  
+  .projects-section__filter-btn {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+  }
+  
+  .projects-section__featured-header,
+  .projects-section__garage-header {
+    flex-direction: column;
+    gap: var(--space-2);
+    text-align: center;
+  }
+  
+  .projects-section__projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .projects-section__stats {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-4);
+  }
+  
+  .projects-section__stat-card {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-4);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .projects-section__header,
+  .projects-section__controls,
+  .projects-section__featured,
+  .projects-section__garage,
+  .projects-section__stats {
+    transition: none;
+  }
+  
+  .projects-section__garage-door,
+  .projects-section__lane-line,
+  .projects-section__garage-light,
+  .projects-section__status-light--active,
+  .projects-section__bay-light--ready {
+    animation: none;
+  }
+  
+  .projects-section__project-bay {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .projects-section__stat-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,287 @@
+/* F1 Telemetry Bar Component */
+.telemetry-bar {
+  position: relative;
+  padding: var(--space-4);
+  background: linear-gradient(135deg, var(--dark-charcoal) 0%, var(--carbon-black) 100%);
+  border: 1px solid var(--metallic-grey);
+  border-radius: 8px;
+  margin-bottom: var(--space-4);
+  transition: all 0.3s ease;
+}
+
+.telemetry-bar:hover {
+  border-color: var(--racing-red);
+  box-shadow: 0 4px 20px rgba(225, 6, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Header */
+.telemetry-bar__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.telemetry-bar__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.telemetry-bar__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--accent-gold);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Track */
+.telemetry-bar__track {
+  position: relative;
+  height: 24px;
+  background: var(--carbon-black);
+  border: 1px solid var(--metallic-grey);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Grid Lines */
+.telemetry-bar__grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  z-index: 1;
+}
+
+.telemetry-bar__grid-line {
+  flex: 1;
+  border-right: 1px solid rgba(138, 138, 138, 0.3);
+}
+
+.telemetry-bar__grid-line:last-child {
+  border-right: none;
+}
+
+/* Fill Bar */
+.telemetry-bar__fill {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(90deg, var(--racing-red) 0%, var(--accent-gold) 100%);
+  border-radius: 12px;
+  transition: width 0.1s ease-out;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Glow Effect */
+.telemetry-bar__glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.6) 100%);
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Pulse Effect */
+.telemetry-bar__pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+  animation: pulse-sweep 3s ease-in-out infinite;
+}
+
+@keyframes pulse-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Markers */
+.telemetry-bar__markers {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-1);
+}
+
+.telemetry-bar__marker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--metallic-grey);
+}
+
+/* Category Badge */
+.telemetry-bar__category {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+}
+
+.telemetry-bar__category-badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  background: var(--racing-red);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* Color Variants */
+.telemetry-bar--racing-red .telemetry-bar__fill {
+  background: linear-gradient(90deg, var(--racing-red) 0%, #ff4444 100%);
+}
+
+.telemetry-bar--success-green .telemetry-bar__fill {
+  background: linear-gradient(90deg, var(--success-green) 0%, #44ff44 100%);
+}
+
+.telemetry-bar--accent-gold .telemetry-bar__fill {
+  background: linear-gradient(90deg, var(--accent-gold) 0%, #ffff44 100%);
+}
+
+.telemetry-bar--metallic-grey .telemetry-bar__fill {
+  background: linear-gradient(90deg, var(--metallic-grey) 0%, #cccccc 100%);
+}
+
+/* Category-specific styling */
+.telemetry-bar--frontend .telemetry-bar__category-badge {
+  background: #61dafb;
+  color: var(--carbon-black);
+}
+
+.telemetry-bar--backend .telemetry-bar__category-badge {
+  background: #68d391;
+  color: var(--carbon-black);
+}
+
+.telemetry-bar--database .telemetry-bar__category-badge {
+  background: #4299e1;
+  color: var(--white);
+}
+
+.telemetry-bar--data-science .telemetry-bar__category-badge {
+  background: #ed8936;
+  color: var(--white);
+}
+
+.telemetry-bar--ai-ml .telemetry-bar__category-badge {
+  background: #9f7aea;
+  color: var(--white);
+}
+
+.telemetry-bar--design .telemetry-bar__category-badge {
+  background: #f56565;
+  color: var(--white);
+}
+
+.telemetry-bar--management .telemetry-bar__category-badge {
+  background: var(--accent-gold);
+  color: var(--carbon-black);
+}
+
+.telemetry-bar--interpersonal .telemetry-bar__category-badge {
+  background: #48bb78;
+  color: var(--white);
+}
+
+.telemetry-bar--analytical .telemetry-bar__category-badge {
+  background: #667eea;
+  color: var(--white);
+}
+
+.telemetry-bar--productivity .telemetry-bar__category-badge {
+  background: #38b2ac;
+  color: var(--white);
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .telemetry-bar {
+    padding: var(--space-2);
+  }
+  
+  .telemetry-bar__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+  
+  .telemetry-bar__track {
+    height: 20px;
+  }
+  
+  .telemetry-bar__value {
+    font-size: var(--text-base);
+  }
+  
+  .telemetry-bar__category {
+    position: static;
+    margin-top: var(--space-2);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .telemetry-bar__fill {
+    transition: none;
+  }
+  
+  .telemetry-bar__glow,
+  .telemetry-bar__pulse {
+    animation: none;
+  }
+  
+  .telemetry-bar:hover {
+    transform: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .telemetry-bar {
+    border-width: 2px;
+  }
+  
+  .telemetry-bar__track {
+    border-width: 2px;
+  }
+  
+  .telemetry-bar__fill {
+    background: var(--racing-red);
+  }
+}
